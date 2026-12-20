@@ -60,7 +60,7 @@
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 .05-1 7.6 7.6 0 0 0-.05-1l2.1-1.63-2-3.46-2.5 1a7.3 7.3 0 0 0-1.73-1l-.38-2.66h-4l-.38 2.66a7.3 7.3 0 0 0-1.73 1l-2.5-1-2 3.46L6.4 11a7.6 7.6 0 0 0-.05 1 7.6 7.6 0 0 0 .05 1l-2.1 1.63 2 3.46 2.5-1a7.3 7.3 0 0 0 1.73 1l.38 2.66h4l.38-2.66a7.3 7.3 0 0 0 1.73-1l2.5 1 2-3.46L19.4 13zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>';
 
   const STYLE = `
-    :host { all: initial; }
+    :host { all: initial; --igdl-panel-top: 64px; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     .igdl-btn {
       position: absolute; width: 30px; height: 30px; border-radius: 50%;
@@ -85,7 +85,7 @@
     @keyframes igdl-spin { to { transform: rotate(360deg); } }
 
     .igdl-panel {
-      position: absolute; right: 18px; top: 18px; pointer-events: auto;
+      position: absolute; right: 18px; top: var(--igdl-panel-top); pointer-events: auto;
       display: flex; align-items: center; gap: 8px; padding: 7px 9px 7px 12px;
       border-radius: 999px; background: rgba(14,16,22,.86); color: #fff;
       border: 1px solid rgba(255,255,255,.14); box-shadow: 0 8px 28px rgba(0,0,0,.4);
@@ -106,7 +106,7 @@
     .igdl-gear:hover { background: rgba(255,255,255,.2); }
 
     .igdl-pop {
-      position: absolute; right: 18px; top: 70px; width: min(412px, 100vw - 36px); padding: 22px; max-height:calc(100dvh - 86px); overflow-y:auto; color-scheme: dark;
+      position: absolute; right: 18px; top: calc(var(--igdl-panel-top) + 52px); width: min(412px, 100vw - 36px); padding: 22px; max-height:calc(100dvh - var(--igdl-panel-top) - 68px); overflow-y:auto; color-scheme: dark;
       border-radius: 14px; background: rgba(16,18,24,.95); color: #fff;
       border: 1px solid rgba(255,255,255,.12); box-shadow: 0 14px 40px rgba(0,0,0,.5);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -119,7 +119,7 @@
     .igdl-pop.open { display: block; }
     .igdl-list { width:min(348px, 100vw - 36px); padding:0; overflow:hidden; color-scheme:dark; }
     .igdl-list-head { display:flex; align-items:center; justify-content:space-between; padding:0 12px; height:42px; font-size:13px; }
-    .igdl-items { overflow-y:auto; max-height:min(640px, 100dvh - 132px); overscroll-behavior:contain; }
+    .igdl-items { overflow-y:auto; max-height:min(640px, 100dvh - var(--igdl-panel-top) - 114px); overscroll-behavior:contain; }
     .igdl-item { display:flex; align-items:center; gap:12px; height:64px; padding:7px 12px; border-top:1px solid #ffffff15; }
     .igdl-item:hover { background:#ffffff09; }
     .igdl-thumb { width:46px; height:48px; flex:none; border-radius:7px; background:#30323c; display:grid; place-items:center; overflow:hidden; }
