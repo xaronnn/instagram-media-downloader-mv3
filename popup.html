@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IG Media Downloader</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.42L11 13.17V3z" />
+          <path d="M5 19h14v2H5z" />
+        </svg>
+      </div>
+      <div>
+        <h1>IG Media Downloader</h1>
+        <p data-msg="subtitle"></p>
+      </div>
+    </header>
+
+    <section class="card">
+      <label class="row"><b data-msg="language"></b><select data-language></select></label>
+      <div class="row">
+        <div>
+          <b data-msg="enabled"></b>
+          <span data-msg="arrows"></span>
+        </div>
+        <button class="switch on" id="enabled" type="button" data-label="enabled"></button>
+      </div>
+
+      <div class="row col">
+        <div class="row-head">
+          <div>
+            <b data-msg="parallel"></b>
+            <span data-msg="files"></span>
+          </div>
+          <em id="concVal">3</em>
+        </div>
+        <input id="conc" data-label="parallel" type="range" min="1" max="8" step="1" value="3" />
+      </div>
+
+      <div class="path-editor">
+        <b data-msg="destination"></b>
+        <button type="button" data-msg="reset"></button>
+        <input type="text" data-label="folder" maxlength="100" value="Instagram" spellcheck="false" autocomplete="off" id="folder">
+        <output aria-live="polite"></output>
+        <small data-msg="inside"></small>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><b id="pageCount">-</b><span data-msg="page"></span></div>
+      <div><b id="queueCount">0</b><span data-msg="queued"></span></div>
+      <div><b id="activeCount">0</b><span data-msg="active"></span></div>
+    </section>
+
+    <section class="status" id="status" role="status"></section>
+
+    <button class="cta" id="openIg" type="button" data-msg="open"></button>
+    <p class="note" data-msg="hint"></p>
+
+    <script src="i18n.js"></script>
+    <script src="folders.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

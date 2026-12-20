@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+*.zip
+*.crx
+*.pem
+*.key
+*.log
+.env*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.har
+*.cookies
+*.session

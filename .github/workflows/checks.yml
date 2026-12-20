@@ -1,0 +1,28 @@
+name: Extension checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check syntax
+        run: |
+          for file in *.js; do
+            node --check "$file" || exit 1
+          done
+      - run: node --test
+      - name: Package runtime files
+        run: zip -r ig-media-downloader.zip manifest.json background.js content.js i18n.js folders.js page-hook.js popup.html popup.css popup.js offscreen.html offscreen.js icons
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ig-media-downloader
+          path: ig-media-downloader.zip
+          if-no-files-found: error
